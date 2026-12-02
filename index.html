@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivis Short Kurtis | Trendy • Stylish • Unique</title>
+  <meta
+    name="description"
+    content="Shop trendy short kurtis and dainty earrings from Nivis Short Kurtis. Simple browsing and direct WhatsApp ordering."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar" id="announcement-bar">
+    Order directly via WhatsApp • Easy Pan-India Delivery
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Nivis Short Kurtis Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M24 11C24 8.2 21.8 6 19.5 6C17.2 6 15.8 7.6 15.8 9.2"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M24 11L6.5 23.5C4.8 24.7 5.7 27.5 7.8 27.5H40.2C42.3 27.5 43.2 24.7 41.5 23.5L24 11Z"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M35.5 7.2C35.5 5.8 36.7 5 37.8 5.8C38.9 5 40.1 5.8 40.1 7.2C40.1 8.9 37.8 10.5 37.8 10.5C37.8 10.5 35.5 8.9 35.5 7.2Z"
+              fill="#b45a79"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brand-name">Nivis Short Kurtis</strong>
+          <small id="brand-tagline">Trendy • Stylish • Unique</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a
+          id="instagram-link"
+          href="https://www.instagram.com/nivisshortkurtis/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="insta-pill"
+          aria-label="Follow Nivis Short Kurtis on Instagram"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="instagram-handle">@nivisshortkurtis</span>
+        </a>
+
+        <button type="button" class="bag-btn" id="open-bag-btn" aria-label="Open shopping bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V6a3 3 0 0 1 6 0v1" />
+          </svg>
+          <span>Bag</span>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-kicker">Everyday Boutique Collection</span>
+          <h1>Effortless Short Kurtis &amp; Dainty Earrings</h1>
+          <p>
+            Pick your favorite pieces, choose your size, and place your order
+            in seconds directly on WhatsApp.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn btn-primary">Shop Collection</a>
+            <button type="button" class="btn btn-whatsapp-outline" id="hero-whatsapp-btn">
+              <span class="wa-dot" aria-hidden="true"></span>
+              Chat on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" id="category-tabs" role="tablist" aria-label="Product categories">
+            <!-- Dynamically generated from products.js -->
+          </div>
+
+          <div class="search-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search kurtis or earrings..."
+              aria-label="Search products"
+            />
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+          <!-- Dynamically rendered from products.js -->
+        </div>
+
+        <div class="empty-state hidden" id="empty-state">
+          <p>No products matched your search.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">Show All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple 3-Step Ordering Guide -->
+    <section class="steps-section" aria-label="How to order">
+      <div class="container">
+        <h2 class="section-heading">Simple 3-Step WhatsApp Ordering</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>Pick &amp; Select Size</h3>
+            <p>Browse kurtis &amp; earrings, pick your size, and add them to your bag or click Buy on WhatsApp.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>Enter Delivery Info</h3>
+            <p>Open your bag and fill in your name, mobile number, and delivery address.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>Confirm on WhatsApp</h3>
+            <p>Your full itemized order opens in WhatsApp—just hit send and we’ll confirm payment &amp; dispatch!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-brand">Nivis Short Kurtis</strong>
+        <p class="footer-note">Trendy • Stylish • Unique — Direct WhatsApp Boutique</p>
+      </div>
+      <div class="footer-links">
+        <a id="footer-insta" href="https://www.instagram.com/nivisshortkurtis/" target="_blank" rel="noopener noreferrer">
+          Instagram
+        </a>
+        <button type="button" class="link-btn" id="footer-whatsapp-btn">WhatsApp Support</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Bag Bar (shows when bag has items) -->
+  <div class="mobile-bag-bar hidden" id="mobile-bag-bar">
+    <div>
+      <strong id="mobile-bag-summary">0 items</strong>
+      <span id="mobile-bag-total">₹0</span>
+    </div>
+    <button type="button" class="btn btn-primary" id="mobile-open-bag-btn">View Bag &amp; Order</button>
+  </div>
+
+  <!-- Product Image Zoom / Quick View Modal -->
+  <div class="modal-backdrop hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="icon-close modal-close" id="close-modal-btn" aria-label="Close preview">&times;</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag & WhatsApp Checkout Drawer -->
+  <div class="drawer-backdrop hidden" id="bag-backdrop" aria-hidden="true"></div>
+  <aside class="bag-drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="drawer-header">
+      <h2>Your Order Bag</h2>
+      <button type="button" class="icon-close" id="close-bag-btn" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="drawer-content">
+      <div id="bag-items-container" class="bag-items"></div>
+
+      <div class="bag-empty hidden" id="bag-empty">
+        <p>Your bag is empty right now.</p>
+        <button type="button" class="btn btn-primary" id="bag-browse-btn">Browse Products</button>
+      </div>
+
+      <form class="checkout-form hidden" id="checkout-form" novalidate>
+        <div class="order-summary-row">
+          <span>Order Total</span>
+          <strong id="bag-total-price">₹0</strong>
+        </div>
+
+        <h3>Delivery Details</h3>
+        <div class="form-group">
+          <label for="customer-name">Full Name *</label>
+          <input type="text" id="customer-name" required placeholder="e.g. Priya Sharma" />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-phone">Phone / WhatsApp Number *</label>
+          <input type="tel" id="customer-phone" required placeholder="e.g. 9876543210" />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-address">Delivery Address &amp; Pincode *</label>
+          <textarea
+            id="customer-address"
+            rows="2"
+            required
+            placeholder="House/Flat No, Street, City, State - Pincode"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="customer-note">Order Note (Optional)</label>
+          <input type="text" id="customer-note" placeholder="Any preference or delivery note" />
+        </div>
+
+        <p class="form-error hidden" id="form-error"></p>
+
+        <button type="submit" class="btn btn-whatsapp btn-full">
+          Place Order on WhatsApp
+        </button>
+
+        <button type="button" class="btn btn-secondary btn-full" id="copy-order-btn">
+          Copy Order Message
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
