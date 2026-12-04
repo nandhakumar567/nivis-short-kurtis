@@ -6,6 +6,7 @@
  *   1. Update your WhatsApp number, store name, or Instagram link
  *   2. Change prices, sizes, or stock status
  *   3. Add new products in the future (just copy & paste a block!)
+ * git push -f origin main
  */
 
 const STORE_CONFIG = {
@@ -204,7 +205,7 @@ const PRODUCTS = [
   },
 
   {
-    id: "nsk-003",
+    id: "nsk-007",
     name: "Golden Crescent Moon Stud Earrings",
     category: "Earrings",
     badge: "Trending",

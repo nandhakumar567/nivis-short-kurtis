@@ -5,7 +5,6 @@
     activeCategory: "All",
     searchQuery: "",
     selectedSizes: {},
-    selectedQuantities: {},
     bag: loadBag(),
   };
 
@@ -73,11 +72,23 @@
   }
 
   function initDefaults() {
-    PRODUCTS.forEach((product) => {
+    const seenIds = new Set();
+    PRODUCTS.forEach((product, idx) => {
+      if (!product.id || seenIds.has(product.id)) {
+        product.id = `${product.id || "item"}-${idx + 1}`;
+      }
+      seenIds.add(product.id);
+
       const defaultSize = product.sizes.includes("M") ? "M" : product.sizes[0];
       state.selectedSizes[product.id] = defaultSize;
-      state.selectedQuantities[product.id] = 1;
     });
+  }
+
+  function getBagItemQty(productId, size) {
+    const item = state.bag.find(
+      (entry) => entry.id === productId && entry.size === size
+    );
+    return item ? item.qty : 0;
   }
 
   function formatMoney(amount) {
@@ -190,7 +201,7 @@
       const selectedSize = state.selectedSizes[product.id] || product.sizes[0];
       const activePrice = getProductPrice(product, selectedSize);
       const originalPrice = getProductOriginalPrice(product, selectedSize);
-      const qty = state.selectedQuantities[product.id] || 1;
+      const bagQty = getBagItemQty(product.id, selectedSize);
 
       card.innerHTML = `
         <div class="product-media" data-preview="${product.id}">
@@ -222,10 +233,10 @@
             </div>
           </div>
           <div class="qty-and-add">
-            <div class="qty-stepper" aria-label="Quantity selector">
-              <button type="button" data-qty-delta="-1" data-product-id="${product.id}" aria-label="Decrease quantity">-</button>
-              <span data-qty-display="${product.id}">${qty}</span>
-              <button type="button" data-qty-delta="1" data-product-id="${product.id}" aria-label="Increase quantity">+</button>
+            <div class="qty-stepper" aria-label="Quantity in bag">
+              <button type="button" data-qty-delta="-1" data-product-id="${product.id}" aria-label="Decrease quantity" ${bagQty === 0 || product.inStock === false ? "disabled" : ""}>-</button>
+              <span data-qty-display="${product.id}">${bagQty}</span>
+              <button type="button" data-qty-delta="1" data-product-id="${product.id}" aria-label="Add one to bag" ${product.inStock === false ? "disabled" : ""}>+</button>
             </div>
             <button
               type="button"
@@ -233,7 +244,7 @@
               data-add-bag="${product.id}"
               ${product.inStock === false ? "disabled" : ""}
             >
-              ${product.inStock === false ? "Sold Out" : "Add to Bag"}
+              ${product.inStock === false ? "Sold Out" : bagQty > 0 ? `In Bag (${bagQty}) +` : "Add to Bag"}
             </button>
           </div>
           <button
@@ -271,17 +282,26 @@
     if (qtyBtn) {
       const id = qtyBtn.getAttribute("data-product-id");
       const delta = Number(qtyBtn.getAttribute("data-qty-delta"));
-      const next = Math.max(1, (state.selectedQuantities[id] || 1) + delta);
-      state.selectedQuantities[id] = next;
-      const display = els.productGrid.querySelector(`[data-qty-display="${id}"]`);
-      if (display) display.textContent = String(next);
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (!product) return;
+      const size = state.selectedSizes[id] || product.sizes[0];
+      if (delta > 0) {
+        addToBag(id, size, 1);
+      } else {
+        const idx = state.bag.findIndex((item) => item.id === id && item.size === size);
+        if (idx !== -1) {
+          updateBagQty(idx, -1);
+        }
+      }
       return;
     }
 
     const addBtn = event.target.closest("[data-add-bag]");
     if (addBtn) {
       const id = addBtn.getAttribute("data-add-bag");
-      addToBag(id, state.selectedSizes[id], state.selectedQuantities[id] || 1);
+      const product = PRODUCTS.find((p) => p.id === id);
+      const size = state.selectedSizes[id] || (product && product.sizes[0]);
+      addToBag(id, size, 1);
       return;
     }
 
@@ -291,7 +311,7 @@
       const product = PRODUCTS.find((p) => p.id === id);
       if (!product) return;
       const size = state.selectedSizes[id] || product.sizes[0];
-      const qty = state.selectedQuantities[id] || 1;
+      const qty = Math.max(1, getBagItemQty(id, size));
       const message = buildSingleItemMessage(product, size, qty);
       openWhatsApp(message);
     }
@@ -322,6 +342,7 @@
 
     saveBag();
     renderBag();
+    renderProducts();
     showToast(`Added ${product.name} (${chosenSize}) to bag`);
   }
 
@@ -334,12 +355,14 @@
     }
     saveBag();
     renderBag();
+    renderProducts();
   }
 
   function removeBagItem(index) {
     state.bag.splice(index, 1);
     saveBag();
     renderBag();
+    renderProducts();
   }
 
   function renderBag() {
@@ -472,7 +495,7 @@
 
     document.getElementById("modal-add-btn").addEventListener("click", () => {
       const currentSize = state.selectedSizes[product.id] || product.sizes[0];
-      addToBag(product.id, currentSize, state.selectedQuantities[product.id] || 1);
+      addToBag(product.id, currentSize, 1);
       closeProductModal();
       openBag();
     });
@@ -482,7 +505,7 @@
       const msg = buildSingleItemMessage(
         product,
         currentSize,
-        state.selectedQuantities[product.id] || 1
+        Math.max(1, getBagItemQty(product.id, currentSize))
       );
       openWhatsApp(msg);
     });

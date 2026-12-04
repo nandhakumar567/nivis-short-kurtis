@@ -579,8 +579,13 @@ textarea {
   cursor: pointer;
 }
 
-.qty-stepper button:hover {
+.qty-stepper button:hover:not(:disabled) {
   background: var(--surface-alt);
+}
+
+.qty-stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 .qty-stepper span {
